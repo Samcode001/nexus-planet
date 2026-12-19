@@ -1,4 +1,5 @@
 import type { CustomWebsocket } from "../types/index.js";
+import redisClient from "@repo/redis";
 
 const handleAvatarMove = async (
   data: any,

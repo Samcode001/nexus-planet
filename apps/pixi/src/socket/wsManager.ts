@@ -6,6 +6,7 @@ import { setUserData } from "../redux/user/userSlice";
 import type { SendMessage } from "@repo/types";
 
 const API = import.meta.env.VITE_USER_API_URL;
+const WS_URL=import.meta.env.VITE_SOCKET_API_URL;
 
 class WsManager {
   private socket: WebSocket | null = null;
@@ -32,7 +33,7 @@ class WsManager {
     )
       return this.socket;
 
-    this.socket = new WebSocket(`ws://localhost:8080?token=${token}`);
+    this.socket = new WebSocket(`${WS_URL}?token=${token}`);
 
     this.socket.onopen = async () => {
       const { data } = await axiosAuth.get(`${API}/user`);

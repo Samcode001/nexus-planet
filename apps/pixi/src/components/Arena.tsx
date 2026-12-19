@@ -75,11 +75,12 @@ const Arena = ({
   // console.log(socketToken, socketUserId);
 
   const getuserAvatar = async () => {
-    const res = await axiosAuth.get("user/avatar");
-    if (res.status === 200 && res.data.avatarId) {
-      let avatar = `/avatars/${res.data.avatarId}.png`;
-      setUserSprite(avatar);
-    }
+    // const res = await axiosAuth.get("user/avatar");
+    // if (res.status === 200 && res.data.avatarId) {
+    // }
+    let avatar = `/avatars/${userData.avatarId}.png`;
+    setUserSprite(avatar);
+    // console.log(avatar)
   };
 
   const getUserConversations = async () => {
@@ -113,7 +114,6 @@ const Arena = ({
   // };
   // const { socket, socketUserId, socketAvatarId } = Socket();
   useEffect(() => {
-    getuserAvatar();
     getUserConversations();
 
     let raf: number;
@@ -151,6 +151,7 @@ const Arena = ({
     // console.log("SeleceddOtherUSeravatar", selectedOtherUserAvatar);
     // console.log("multiplePopupsVisible", multiplePopupsVisible);
     // console.log("userData", userData);
+    getuserAvatar();
   }, [userData]);
 
   useEffect(() => {
